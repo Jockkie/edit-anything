@@ -4,7 +4,7 @@
 
 *Part of [Jockkie Studio's](https://www.jockkie.com) open-source skills. I do the geeking. You get the easy part.*
 
-> **Version 0.1.0, beta.** Built and checked with Claude; the scripts are tested, the full flow is new. See [Platform status](#platform-status), and please [report what you find](https://github.com/Jockkie/edit-anything/issues/new/choose).
+> **Version 0.1.1, beta.** Built and checked with Claude; the scripts are tested, the full flow is new. See [Platform status](#platform-status), and please [report what you find](https://github.com/Jockkie/edit-anything/issues/new/choose).
 
 An AI director and editor for people who have never edited a video, or have and got stuck. It finally gets the thing edited.
 

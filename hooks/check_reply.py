@@ -36,6 +36,30 @@ def load_turn(path):
     return entries
 
 
+def skill_used(entries, skill):
+    """True only when the skill really ran: a mention in a path or in the list of
+    installed skills does not count."""
+    md = re.compile(re.escape(skill) + r"[\\/]+SKILL\.md")
+    for e in entries:
+        content = (e.get("message") or {}).get("content")
+        if e.get("type") == "assistant":
+            for c in content or []:
+                if isinstance(c, dict) and c.get("type") == "tool_use":
+                    args = json.dumps(c.get("input") or {})
+                    if (c.get("name") == "Skill" and skill in args) or md.search(args):
+                        return True
+        elif e.get("type") == "user":
+            if isinstance(content, str):
+                texts = [content]
+            else:
+                texts = [c.get("text", "") for c in content or [] if isinstance(c, dict) and c.get("type") == "text"]
+            for t in texts:
+                if re.search(r"(^|\s|>)/?(" + re.escape(skill) + ":)?" + re.escape(skill) + r"(?![\w/.-])", t) and (
+                        "<command-name>" in t or t.lstrip().startswith("/")):
+                    return True
+    return False
+
+
 def is_user_text(e):
     if e.get("type") != "user":
         return False
@@ -100,8 +124,7 @@ def main():
         if not path:
             return
         entries = load_turn(path)
-        raw = "\n".join(json.dumps(e) for e in entries)
-        if skill and skill not in raw:
+        if skill and not skill_used(entries, skill):
             return  # the skill was not used in this session
         turn = last_assistant_turn(entries)
         text, tools = turn_text_and_tools(turn)

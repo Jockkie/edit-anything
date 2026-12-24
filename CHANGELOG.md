@@ -2,6 +2,14 @@
 
 All notable changes to Edit Anything are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-24
+
+### Fixed
+
+- `anonymize.py` now also removes Dutch compound columns such as Contactpersoon, Geboortedatum, Huisnummer and Woonplaats, and masks IBANs. In earlier versions these could stay in the output: run older exports again before you share them.
+- `anonymize.py` reads CSV files saved by Excel in the Windows encoding instead of stopping with an error.
+- The Claude Code guard only acts when the skill was really used in the session. A folder with the same name, or the skill being mentioned, no longer sets it off.
+
 ## [0.1.0] - 2026-11-17
 
 First public release. Beta: built and checked with Claude; the scripts are tested, the full flow is new.

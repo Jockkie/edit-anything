@@ -167,11 +167,30 @@ class HarnessCheck(unittest.TestCase):
         self.assertIn("ELEVENLABS_API_KEY", r.stdout)
 
 
+class AnonymizeDutchExport(unittest.TestCase):
+    def test_compound_headers_and_excel_encoding(self):
+        head = "Ordernr;Contactpersoon;E-mailadres;Telefoonnummer;Geboortedatum;Huisnummer;Woonplaats;Rekeningnummer;Burgerservicenummer;customerName;Opmerking;Productnaam;Bedrag"
+        row = "1001;Ren\u00e9 Jansen;r@x.nl;0612345678;12-03-1980;14;Rotterdam;NL91ABNA0417164300;123456782;Piet Bos;iban NL91 ABNA 0417 1643 00;Caf\u00e9stoel;250"
+        with tempfile.TemporaryDirectory() as t:
+            src, out = os.path.join(t, "in.csv"), os.path.join(t, "out.csv")
+            with open(src, "w", newline="", encoding="cp1252") as f:
+                f.write(head + "\r\n" + row + "\r\n")
+            r = run(path("scripts", "anonymize.py"), src, out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            with open(out, encoding="utf-8") as f:
+                text = f.read()
+            for gone in ("Jansen", "Piet Bos", "1980", "Rotterdam", "0417", "123456782", "r@x.nl"):
+                self.assertNotIn(gone, text)
+            for kept in ("1001", "Productnaam", "Caf\u00e9stoel", "250"):
+                self.assertIn(kept, text)
+
+
 class Hook(unittest.TestCase):
     hook = os.path.join(ROOT, "hooks", "check_reply.py")
 
     def reply(self, text, tool=None, skill=SKILL, active=False):
-        entries = [{"type": "user", "message": {"content": "please use " + SKILL}}]
+        entries = [{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Skill", "input": {"skill": SKILL}}]}},
+                   {"type": "user", "message": {"content": "hello"}}]
         if tool:
             entries.append({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": tool, "input": {}}]}})
         entries.append({"type": "assistant", "message": {"content": [{"type": "text", "text": text}]}})
@@ -179,6 +198,17 @@ class Hook(unittest.TestCase):
             f.write("\n".join(json.dumps(e) for e in entries))
         r = run(self.hook, skill, stdin=json.dumps({"transcript_path": f.name, "stop_hook_active": active}))
         return r.stdout.strip()
+
+    def test_mention_is_not_use(self):
+        two = "Which framework do you use? Is the test suite green?"
+        for first in ({"type": "system", "cwd": "/Users/x/" + SKILL}, {"type": "user", "message": {"content": "look at the folder " + SKILL}},
+                      {"type": "attachment", "attachment": {"content": SKILL + ": a skill you can use"}}):
+            entries = [first, {"type": "user", "message": {"content": "fix my bug"}},
+                       {"type": "assistant", "message": {"content": [{"type": "text", "text": two}]}}]
+            with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as f:
+                f.write("\n".join(json.dumps(e) for e in entries))
+            r = run(self.hook, SKILL, stdin=json.dumps({"transcript_path": f.name}))
+            self.assertEqual(r.stdout.strip(), "")
 
     def test_one_question_passes(self):
         self.assertEqual(self.reply("What should the viewer feel at the end?"), "")
