@@ -4,7 +4,7 @@
 
 *Part of [Jockkie Studio's](https://www.jockkie.com) open-source skills. I do the geeking. You get the easy part.*
 
-> **Version 0.1.1, beta.** Built and checked with Claude; the scripts are tested, the full flow is new. See [Platform status](#platform-status), and please [report what you find](https://github.com/Jockkie/edit-anything/issues/new/choose).
+> **Version 0.1.2, beta.** Built and checked with Claude; the scripts are tested, the full flow is new. See [Platform status](#platform-status), and please [report what you find](https://github.com/Jockkie/edit-anything/issues/new/choose).
 
 An AI director and editor for people who have never edited a video, or have and got stuck. It finally gets the thing edited.
 
@@ -110,17 +110,24 @@ Explainer Studio by Jockkie Studio. The ambition method from Felix Rieseberg's "
 
 | Skill | For |
 |-------|-----|
-| [Consult Anything](https://github.com/Jockkie/consult-anything) | Owners and managers whose business is stuck |
-| [Market This](https://github.com/Jockkie/market-this) | Owners and makers who need more customers |
+| [Forge](https://github.com/Jockkie/forge-skill) | Anyone whose agent should read first and guess less |
 | [Copywrite Me](https://github.com/Jockkie/copywrite-me) | Anyone who needs a text that sells |
+| [Market This](https://github.com/Jockkie/market-this) | Owners and makers who need more customers |
+| [Consult Anything](https://github.com/Jockkie/consult-anything) | Owners and managers whose business is stuck |
 | [Find My Ikigai](https://github.com/Jockkie/find-my-ikigai) | Anyone looking for what makes life worth living |
 | [Align My Astro](https://github.com/Jockkie/align-my-astro) | Anyone who likes a daily reflection |
+
+## Need a human?
+
+The skill refers you to the right type of professional when a problem needs one. Jockkie Studio is one of the options: helicopter view, project management and workflows, process improvement, change and innovation, go-to-market, AI implementation.
 
 ## Contact and support
 
 - Website: https://www.jockkie.com
 - Email: info@jockkie.com
 - The skill is free. If it helped you: https://buymeacoffee.com/jockkie
+
+Did it help you? A star helps the next person find it.
 
 ## License
 
