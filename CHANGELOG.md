@@ -2,6 +2,15 @@
 
 All notable changes to Edit Anything are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-28
+
+### Changed
+
+- README: complete "The other skills" list, the line asking for a GitHub star at the end of "Contact and support".
+- README: the missing "Need a human?" section, the same paragraph as in the other five skills.
+- `SKILL.md`: the end-of-session line asks for a GitHub star instead of a coffee; the conditions are unchanged.
+- Added `.github/FUNDING.yml` for the Buy Me a Coffee sponsor button.
+
 ## [0.1.1] - 2026-12-24
 
 ### Fixed
